@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 export function useSmoothMotion() {
   useEffect(() => {
     const lenis = new Lenis({
-      anchors: true,
+      anchors: { offset: -72 },
       duration: 1.55,
       easing: (t) => 1 - Math.pow(1 - t, 4),
       smoothWheel: true,

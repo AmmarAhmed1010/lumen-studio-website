@@ -112,3 +112,9 @@ html{scroll-behavior:auto}
   .menu-panel{display:none}
 }
 @media(max-width:760px){.header{background:#1b1a19}}
+
+/* Keep navigation visible as the product story scrolls. */
+.header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(27,26,25,.96);backdrop-filter:blur(16px)}
+section[id]{scroll-margin-top:72px}
+.footer-signout{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:0}
+.footer-signout:hover{color:#d6a45d}

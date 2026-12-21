@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171613" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Sign in — Lumen Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+    :root{font-family:'DM Sans',Arial,sans-serif;color:#f7f2ea;background:#171613}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh}button,input{font:inherit}
+    .page{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(390px,.87fr);min-height:100svh}
+    .visual{position:relative;min-height:500px;overflow:hidden;background:#171613 url('/images/lumen-hero.webp') center/cover no-repeat}
+    .visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 45%,#171613 100%),linear-gradient(0deg,#171613a6,transparent 35%)}
+    .visual p{position:absolute;left:clamp(24px,5vw,80px);bottom:32px;z-index:1;margin:0;color:#eee2d2;font-size:13px;letter-spacing:.04em}
+    .panel{display:flex;flex-direction:column;padding:32px clamp(28px,5.5vw,94px);background:#171613}
+    .brand{display:inline-flex;align-items:center;gap:13px;color:#f7f2ea;text-decoration:none;letter-spacing:.2em;font-size:15px;font-weight:700}
+    .mark{width:28px;height:28px;border:2px solid #d6a45d;border-left:0;border-radius:2px 8px 8px 2px;transform:skew(-14deg)}
+    .content{width:min(100%,430px);margin:auto 0}
+    .eyebrow{color:#cfa469;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.22em;margin:0 0 23px}
+    h1{font-size:clamp(47px,5vw,74px);font-weight:400;letter-spacing:-.065em;line-height:1.05;margin:0 0 18px}
+    .intro{color:#b9b1a7;font-size:15px;line-height:1.65;margin:0 0 48px}
+    form{display:grid;gap:12px}label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#d9d0c3}
+    input{width:100%;height:54px;border:1px solid #504b44;border-radius:0;background:#24221e;color:#fff;padding:0 17px;outline:none;margin:0 0 17px}
+    input:focus{border-color:#d6a45d;box-shadow:0 0 0 2px #d6a45d35}
+    button{height:56px;border:0;background:#dbaf70;color:#201911;cursor:pointer;text-align:center;font-weight:700;transition:background .2s,transform .2s}
+    button:hover{background:#edc58b;transform:translateY(-2px)}button:disabled{opacity:.65;cursor:wait;transform:none}
+    .error{min-height:20px;color:#f5a99a;font-size:13px;margin:0}
+    .foot{font-size:11px;color:#8f887e;letter-spacing:.04em}
+    @media(max-width:850px){.page{grid-template-columns:1fr}.visual{min-height:260px;height:35svh;background-position:center 47%}.visual:after{background:linear-gradient(0deg,#171613,transparent 50%)}.visual p{display:none}.panel{min-height:65svh;padding:26px 7vw}.content{margin:55px auto 70px}.foot{text-align:center}}
+    @media(max-width:420px){.visual{height:29svh;min-height:190px}.panel{padding:24px}.content{margin:42px auto 56px}.intro{margin-bottom:32px}h1{font-size:50px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="visual" aria-hidden="true"><p>Considered light for considered spaces.</p></div>
+    <div class="panel">
+      <a class="brand" href="/login.html" aria-label="Lumen Studio sign in"><span class="mark" aria-hidden="true"></span><span>LUMEN STUDIO</span></a>
+      <main class="content">
+        <p class="eyebrow">Private access</p>
+        <h1>Welcome<br>to Lumen.</h1>
+        <p class="intro">Sign in to experience the light.</p>
+        <form id="signin">
+          <label for="username">Account</label>
+          <input id="username" name="username" autocomplete="username" required autofocus>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <p id="error" class="error" role="alert" aria-live="polite"></p>
+          <button id="submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+      </main>
+      <div class="foot">© Lumen Studio. Good light changes everything.</div>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('signin');
+    const error = document.getElementById('error');
+    const button = document.getElementById('submit');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = 'Signing in…';
+      try {
+        const response = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: form.elements.namedItem('username').value, password: form.elements.namedItem('password').value }), credentials: 'same-origin' });
+        if (!response.ok) throw new Error(response.status === 401 ? 'Account or password is incorrect.' : 'Sign-in is unavailable. Please try again.');
+        const next = new URLSearchParams(location.search).get('next');
+        location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
+      } catch (cause) { error.textContent = cause.message; button.disabled = false; button.textContent = 'Sign in ↗'; }
+    });
+  </script>
+</body>
+</html>
+

@@ -15,8 +15,10 @@
     .visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 45%,#171613 100%),linear-gradient(0deg,#171613a6,transparent 35%)}
     .visual p{position:absolute;left:clamp(24px,5vw,80px);bottom:32px;z-index:1;margin:0;color:#eee2d2;font-size:13px;letter-spacing:.04em}
     .panel{display:flex;flex-direction:column;padding:32px clamp(28px,5.5vw,94px);background:#171613}
-    .brand{display:inline-flex;align-items:center;gap:13px;color:#f7f2ea;text-decoration:none;letter-spacing:.2em;font-size:15px;font-weight:700}
-    .mark{width:28px;height:28px;border:2px solid #d6a45d;border-left:0;border-radius:2px 8px 8px 2px;transform:skew(-14deg)}
+    .brand{display:inline-flex;align-items:center;gap:13px;color:#f7f2ea;text-decoration:none;line-height:1}
+    .brand-mark{width:36px;height:36px;flex:none}
+    .brand-name{display:flex;flex-direction:column;gap:4px;font-size:17px;font-weight:700;letter-spacing:.23em}
+    .brand-name small{color:#c1ada0;font-size:8px;font-weight:700;letter-spacing:.42em}
     .content{width:min(100%,430px);margin:auto 0}
     .eyebrow{color:#cfa469;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.22em;margin:0 0 23px}
     h1{font-size:clamp(47px,5vw,74px);font-weight:400;letter-spacing:-.065em;line-height:1.05;margin:0 0 18px}
@@ -37,7 +39,14 @@
   <div class="page">
     <div class="visual" aria-hidden="true"><p>Considered light for considered spaces.</p></div>
     <div class="panel">
-      <a class="brand" href="/login.html" aria-label="Lumen Studio sign in"><span class="mark" aria-hidden="true"></span><span>LUMEN STUDIO</span></a>
+      <a class="brand" href="/login.html" aria-label="Lumen Studio sign in">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M7 12H29L38 22L34 35" stroke="#F1EAE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M8 17H28" stroke="#E5AD69" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 40C19 42.5 28 42.5 36 40" stroke="#E5AD69" stroke-width="2" stroke-linecap="round" opacity=".85" />
+        </svg>
+        <span class="brand-name">LUMEN<small>STUDIO</small></span>
+      </a>
       <main class="content">
         <p class="eyebrow">Private access</p>
         <h1>Welcome<br>to Lumen.</h1>

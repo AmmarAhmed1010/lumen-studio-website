@@ -64,7 +64,7 @@
       button.disabled = true;
       button.textContent = 'Signing in…';
       try {
-        const response = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: form.elements.namedItem('username').value, password: form.elements.namedItem('password').value }), credentials: 'same-origin' });
+        const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: form.elements.namedItem('username').value, password: form.elements.namedItem('password').value }), credentials: 'same-origin' });
         if (!response.ok) throw new Error(response.status === 401 ? 'Account or password is incorrect.' : 'Sign-in is unavailable. Please try again.');
         const next = new URLSearchParams(location.search).get('next');
         location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');

@@ -52,8 +52,8 @@
         <h1>Welcome<br>to Lumen.</h1>
         <p class="intro">Sign in to experience the light.</p>
         <form id="signin">
-          <label for="username">Account</label>
-          <input id="username" name="username" autocomplete="username" required autofocus>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required autofocus>
           <label for="password">Password</label>
           <input id="password" name="password" type="password" autocomplete="current-password" required>
           <p id="error" class="error" role="alert" aria-live="polite"></p>
@@ -73,8 +73,8 @@
       button.disabled = true;
       button.textContent = 'Signing in…';
       try {
-        const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: form.elements.namedItem('username').value, password: form.elements.namedItem('password').value }), credentials: 'same-origin' });
-        if (!response.ok) throw new Error(response.status === 401 ? 'Account or password is incorrect.' : 'Sign-in is unavailable. Please try again.');
+        const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.elements.namedItem('email').value, password: form.elements.namedItem('password').value }), credentials: 'same-origin' });
+        if (!response.ok) throw new Error(response.status === 401 ? 'Email or password is incorrect.' : 'Sign-in is unavailable. Please try again.');
         const next = new URLSearchParams(location.search).get('next');
         location.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
       } catch (cause) { error.textContent = cause.message; button.disabled = false; button.textContent = 'Sign in ↗'; }

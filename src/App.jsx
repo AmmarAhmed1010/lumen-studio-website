@@ -107,7 +107,7 @@ function App() {
     <footer className="footer">
       <div className="wrap footer-top"><p>Good light changes<br />the way a room feels.</p><a href="#top">Return to the beginning <ArrowUpRight size={18} strokeWidth={1.5} /></a></div>
       <div className="footer-big" aria-hidden="true">LUMEN<span>STUDIO</span></div>
-      <div className="wrap footer-meta"><span>Considered light for considered spaces.</span><form action="/api/logout" method="post"><button className="footer-signout" type="submit">Sign out</button></form><span>© {new Date().getFullYear()} Lumen Studio</span></div>
+      <div className="wrap footer-meta"><span>Considered light for considered spaces.</span><span>© {new Date().getFullYear()} Lumen Studio</span></div>
     </footer>
   </div>
 }
